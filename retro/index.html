@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wonu Yang’s backend engineering portfolio, featuring CapTeam and the work behind it.">
+  <meta name="theme-color" content="#f7f6f9">
+  <title>Wonu Yang — Backend Engineering Portfolio</title>
+  <link rel="stylesheet" href="./portfolio.css">
+  <script src="./portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page" id="top">
+    <header class="toolbar">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">W</span><span>Wonu Yang</span></a>
+      <nav class="toolbar-links" aria-label="Portfolio">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#apple">Apple Fit</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Software student</p>
+          <h1 id="intro-title">Wonu Yang</h1>
+          <p class="hero-role">Backend Developer</p>
+          <p class="hero-description">I build backends my teammates can maintain and users can rely on.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#work">Explore CapTeam <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://github.com/wonu1016">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-display">
+          <article class="display-frame" aria-labelledby="hero-benchmark">
+            <div class="display-screen">
+              <div class="display-bar"><span class="display-icon" aria-hidden="true">C</span><strong>CapTeam</strong></div>
+              <p class="screen-label" id="hero-benchmark">Average expo reset time</p>
+              <p class="screen-value">0.74<span> s</span></p>
+              <div class="screen-chart">
+                <div><span>Before</span><span class="bar-track"><span class="bar-fill before"></span></span><strong>14.16 s</strong></div>
+                <div><span>After</span><span class="bar-track"><span class="bar-fill after"></span></span><strong>0.74 s</strong></div>
+              </div>
+              <p class="screen-note">Local Docker test, 10 runs per method</p>
+              <a class="screen-link" href="#expo-benchmark">See the benchmark <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <div class="hero-foot">
+          <div>Java, Spring Boot, MySQL, Docker</div>
+          <a href="#apple">Career goal <strong>Senior Software Engineer</strong><span aria-hidden="true">›</span></a>
+        </div>
+      </section>
+
+      <section class="portfolio-section" id="work" aria-labelledby="work-title">
+        <header class="section-header">
+          <h2 id="work-title">Featured Work</h2>
+          <a class="text-link" href="https://github.com/orgs/CapTeam-gao/repositories">Source on GitHub <span aria-hidden="true">↗</span></a>
+        </header>
+        <article class="work card" aria-labelledby="capteam-title">
+          <div class="card-bar">
+            <div class="card-title">
+              <h3 id="capteam-title">CapTeam</h3>
+              <span>School capstone project</span>
+            </div>
+            <div class="segments" data-tabs aria-label="CapTeam case study">
+              <a href="#overview">Overview</a>
+              <a href="#team-assignment">Team Assignment</a>
+              <a href="#expo-benchmark">Expo Benchmark</a>
+            </div>
+          </div>
+          <div class="work-content" id="overview">
+            <div>
+              <p class="eyebrow">My role · Backend</p>
+              <h4>A better way to form student teams</h4>
+              <p>CapTeam uses student surveys to suggest project teams. Staff can review the suggestions, edit them, and confirm the final teams.</p>
+              <p>I built the team assignment flow, integrated our team’s AI matching service, and worked on AWS deployment.</p>
+              <p class="metadata">5-person team <span aria-hidden="true">/</span> Mar–Jun 2026</p>
+            </div>
+            <figure class="project-shot">
+              <img src="./assets/capteam-team-builder.png" alt="CapTeam’s original admin screen for generating project teams" loading="lazy" width="3024" height="1442">
+              <figcaption>CapTeam’s team generation screen</figcaption>
+            </figure>
+          </div>
+          <div class="work-content detail-content" id="team-assignment">
+            <div>
+              <h4>Why team replacement failed</h4>
+              <p>Hibernate queued the old assignment for deletion. Saving the new assignment triggered an insert while the old row was still in MySQL. The unique student ID constraint blocked the insert.</p>
+              <p>I used <code>flush()</code> to send the deletes to MySQL before saving the new team, within the same transaction.</p>
+              <a class="text-link" href="https://github.com/CapTeam-gao/Backend/commit/5468f9342971fb6ac9619ad9bd6e88d0de528d47">View the fix <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="evidence">
+              <p class="eyebrow">After the fix</p>
+              <ol class="flow">
+                <li>Queue the old assignments for deletion</li>
+                <li>Run <code>flush()</code> to apply the deletes</li>
+                <li>Save the new assignments and commit</li>
+              </ol>
+              <p class="metadata">Verified 10 students with one assignment each.</p>
+            </div>
+          </div>
+          <div class="work-content detail-content" id="expo-benchmark">
+            <div>
+              <h4>Faster resets between expo demos</h4>
+              <p>We needed to clear demo data between visitors while keeping existing student accounts. I helped define which data to keep and when to pause the demo. We removed the server restart step.</p>
+              <p class="metadata">Local Docker benchmark · 10 runs per method</p>
+            </div>
+            <div class="evidence">
+              <p class="eyebrow">Average reset time</p>
+              <dl class="benchmark">
+                <div><dt>With a restart</dt><dd>14.16<span> s</span></dd></div>
+                <div><dt>Servers left running</dt><dd>0.74<span> s</span></dd></div>
+              </dl>
+              <p class="metadata">60 synthetic student records and 12 teams</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="portfolio-section" id="skills" aria-labelledby="skills-title">
+        <header class="section-header"><h2 id="skills-title">What I Build With</h2></header>
+        <dl class="skills card">
+          <div><dt>Java</dt><dd>I use classes and interfaces to separate responsibilities. I filter and transform data with collections and streams.</dd></div>
+          <div><dt>Spring Boot</dt><dd>I build REST APIs with validation, connect data with JPA, and build authentication and real-time features.</dd></div>
+          <div><dt>MySQL</dt><dd>I model data for users, teams, and chat, and use transactions to keep related changes consistent.</dd></div>
+          <div><dt>Docker</dt><dd>I use Docker Compose to run the application and its services in a repeatable environment.</dd></div>
+        </dl>
+      </section>
+
+      <section class="portfolio-section" id="apple" aria-labelledby="apple-title">
+        <header class="section-header">
+          <h2 id="apple-title">Why Apple Sales Engineering</h2>
+          <a class="text-link" href="https://jobs.apple.com/en-gb/details/200686308-3631/senior-software-engineer?team=CORSV">Role details <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="apple-fit card">
+          <div class="fit-intro">
+            <p class="eyebrow">Career goal</p>
+            <h3>Senior Software Engineer</h3>
+            <p>I’m drawn to work that starts with how people do their jobs and uses software to make that work easier.</p>
+          </div>
+          <table class="fit-table">
+            <thead><tr><th scope="col">What Apple looks for</th><th scope="col">Where my work connects</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Java and Spring Boot</th><td>I built CapTeam’s team approval flow and fixed duplicate assignments with JPA and MySQL.</td></tr>
+              <tr><th scope="row">Cloud and containers</th><td>I worked on deploying the backend and AI service on AWS EC2 and reused our Docker Compose setup when we moved servers.</td></tr>
+              <tr><th scope="row">Work across teams</th><td>I integrated our AI team’s service so staff could check the matching progress and approve results.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer card" id="contact">
+      <div><h2>Contact</h2><a class="text-link" href="mailto:anyaswint@gmail.com">anyaswint@gmail.com</a></div>
+      <nav class="contact-links" aria-label="Contact and portfolio links">
+        <a href="https://github.com/wonu1016">GitHub</a>
+        <a href="https://velog.io/@anyaswint/posts">Velog</a>
+        <a href="https://www.figma.com/design/erEET4FxPobRylzxEPOGnr?node-id=198-2">Figma</a>
+        <a href="https://app.notion.com/p/wonu-portfolio/0a97ea1e118183969d1781d77d7c3dce">Notion</a>
+        <a href="https://linktr.ee/anyaswint">Linktree</a>
+        <a href="https://wonu1016.github.io/">Portfolio</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
