@@ -2,11 +2,27 @@ import { useEffect, useRef, useState } from 'react';
 import Sbtn from './Sbtn.jsx';
 import FolioDetail from './FolioDetail.jsx';
 import ProjectDetail from './ProjectDetail.jsx';
-import { PROJECTS, FOLIO, PROJECT_DETAILS } from '../data.js';
+import { CAPTEAM, FOLIO, PROJECTS } from '../data.js';
 import { impact, reduce } from '../lib.js';
 
 const TW = 1800, TH = 1300; // 타일 크기: 이 범위를 넘어가면 반대편에서 다시 등장
 const mod = (n, m) => ((n % m) + m) % m;
+
+function FeaturedProject({ project, tags, cardRef, onOpen }) {
+  return (
+    <button className="card feature" ref={cardRef} type="button" onClick={onOpen} aria-label={`${project.name} 상세 보기`}>
+      <span className="thumb" aria-hidden="true"><img src={project.cover} alt="" /></span>
+      <span className="meta">
+        <span className="feature-copy">
+          <strong>{project.name}</strong>
+          <span className="feature-summary">{project.summary} · {project.period}</span>
+          <span className="tags">{tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}</span>
+        </span>
+        <span className="open">자세히 →</span>
+      </span>
+    </button>
+  );
+}
 
 export default function Projects() {
   const stageRef = useRef(null), hintRef = useRef(null), folioRef = useRef(null);
@@ -21,7 +37,7 @@ export default function Projects() {
     setOpen(true);
   };
   const closed = () => { openRef.current = false; setOpen(false); };
-  const openProject = project => setSelected(PROJECT_DETAILS[project.name] ? project : null);
+  const openProject = project => setSelected(project);
   const closeProject = () => setSelected(null);
 
   // 상세가 열려 있는 동안: 원래 카드는 숨기고 배경 스크롤 잠금
@@ -41,7 +57,7 @@ export default function Projects() {
     // 화면 크기에 맞춰 배치 간격(posK)과 카드 크기(cardK)를 줄여서 서브 프로젝트가 다 보이게
     function measure() {
       const sw = stage.clientWidth, sh = stage.clientHeight;
-      const fit = Math.min((sw - 80) / 1200, (sh - 170) / 800);
+      const fit = Math.min((sw - 80) / 1200, (sh - 170) / 550);
       posK = posKy = cardK = Math.max(.5, Math.min(1.1, fit));
       if (sw < 700) { // 폰: 가로는 좁히고 세로 공간을 더 써서 카드가 화면 안에 모이게
         cardK = Math.max(.5, Math.min(.62, sw / 640));
@@ -49,7 +65,7 @@ export default function Projects() {
         const sideWidth = Math.max(...sideCards.map(i => i.el.offsetWidth));
         const sideX = Math.max(...sideCards.map(i => Math.abs(i.x)));
         posK = Math.max(.14, Math.min((sw - 80) / 1200, (sw - sideWidth * cardK - 32) / (sideX * 2)));
-        posKy = Math.max(.5, Math.min(1, (sh - 170) / 800));
+        posKy = Math.max(.5, Math.min(1, (sh - 180) / 520));
       }
       items.forEach(i => { i.w = i.el.offsetWidth; i.h = i.el.offsetHeight; });
     }
@@ -102,10 +118,6 @@ export default function Projects() {
       if (!dragging) return;
       dragging = false; stage.classList.remove('dragging');
       if (performance.now() - lastT > 80) vel = { x: 0, y: 0 };
-      if (moved < 6) { // 클릭으로 판정
-        const hit = document.elementsFromPoint(e.clientX, e.clientY).find(el => el === folioRef.current);
-        if (hit) openDetail();
-      }
     };
     const onCancel = () => { dragging = false; stage.classList.remove('dragging'); };
     const onKey = e => {
@@ -153,30 +165,18 @@ export default function Projects() {
       <div className="wrap">
         <div className="eyebrow reveal">/projects</div>
         <h2 className="sec reveal d1">만든 것들</h2>
+        <div className="featured-projects">
+          <FeaturedProject project={CAPTEAM} tags={['Spring Boot', 'MySQL', 'Docker Compose']} onOpen={() => openProject(CAPTEAM)} />
+          <FeaturedProject project={FOLIO} tags={FOLIO.tags} cardRef={folioRef} onOpen={openDetail} />
+        </div>
+        <h3 className="more-projects-title">다른 프로젝트</h3>
       </div>
       <div className="stage" ref={stageRef} tabIndex={0} aria-label="프로젝트 캔버스. 드래그하거나 방향키로 이동">
         {PROJECTS.map(p => (
           <div className="item" key={p.name} data-x={p.x} data-y={p.y}>
-            {p.main ? (
-              <article className="card feature" id="folioCard" ref={folioRef} role="button" tabIndex={0} aria-label="Folio 상세 보기"
-                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(); } }}>
-                <div className="thumb">
-                  <img src={FOLIO.cover} alt="Folio 프로젝트 대표 이미지" loading="lazy" />
-                </div>
-                <div className="meta">
-                  <div>
-                    <h4>Folio</h4>
-                    <p>{FOLIO.summary} · {FOLIO.period}</p>
-                    <div className="tags">{FOLIO.tags.map(t => <span className="tag" key={t}>{t}</span>)}</div>
-                  </div>
-                  <span className="open">자세히 →</span>
-                </div>
-              </article>
-            ) : (
-              <button className="card sub" type="button" onClick={() => openProject(p)} aria-label={`${p.name} 상세 보기`}>
-                <h5>{p.name}</h5><div className="tags">{p.tags.map(t => <span className="tag" key={t}>{t}</span>)}</div><span className="sub-open">자세히 보기 <b aria-hidden="true">→</b></span>
-              </button>
-            )}
+            <button className="card sub" type="button" onClick={() => openProject(p)} aria-label={`${p.name} 상세 보기`}>
+              <h5>{p.name}</h5><div className="tags">{p.tags.map(t => <span className="tag" key={t}>{t}</span>)}</div><span className="sub-open">자세히 보기 <b aria-hidden="true">→</b></span>
+            </button>
           </div>
         ))}
         <div className="stage-ui">

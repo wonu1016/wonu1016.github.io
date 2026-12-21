@@ -78,17 +78,76 @@ export const SKILLS = [
   }
 ];
 
-// x, y: 캔버스 좌표. main 이 true 면 Folio 카드(클릭하면 상세 화면으로 확대)
+// x, y: 드래그 캔버스의 카드 좌표
 export const PROJECTS = [
-  { name: 'Folio', main: true, x: 0, y: -80 },
-  { name: 'Reply', x: -470, y: -300, tags: ['FastAPI', 'Chrome Ext'] },
-  { name: 'ToneMate', x: 470, y: -310, tags: ['Flutter', 'Spring Boot', 'WebSocket'] },
+  { name: 'Reply', x: -470, y: -180, tags: ['FastAPI', 'Chrome Ext'] },
+  { name: 'ToneMate', x: 470, y: -180, tags: ['Flutter', 'Spring Boot', 'WebSocket'] },
   { name: 'ExportNavi', x: -470, y: 180, tags: ['Spring Boot', 'MySQL', 'React'] },
-  { name: 'Aketch', x: 470, y: 170, tags: ['React', 'Spring Boot', 'MySQL'] },
-  { name: 'capteam', x: 0, y: 330, tags: ['React', 'Node.js'] }
+  { name: 'Aketch', x: 470, y: 180, tags: ['React', 'Spring Boot', 'MySQL'] }
 ];
 
+export const CAPTEAM = {
+  name: 'CapTeam',
+  summary: '캡스톤 통합 관리 프로젝트',
+  period: '2026.03 – 06',
+  cover: './images/capteam/team-builder.png',
+  meta: [['개발 기간', '2026.03.10 – 06.14'], ['팀', 'FE 1 · BE 2 · AI 2'], ['역할', 'Backend']],
+  overview: '학생의 희망 직군과 기술 경험, 선호 팀원을 설문으로 모아 캡스톤 팀 구성을 돕는 서비스입니다. 관리자는 추천안을 검토하거나 직접 팀을 구성할 수 있습니다. 팀이 확정되면 학생은 채팅과 공지, 기획서, 캡스톤 일지를 한곳에서 이용할 수 있습니다.',
+  points: [
+    'AI 매칭 요청에 작업 ID를 먼저 반환하고, FastAPI가 제공하는 진행 상태를 관리자가 조회할 수 있도록 연결했습니다.',
+    '관리자가 직접 팀을 구성할 때 인원 제한과 중복 배정을 확인하고, 기존 추천 승인 로직을 재사용해 저장과 확정을 한 트랜잭션에서 처리했습니다.',
+    '추천 버전 교체·재적용, 팀 승인 시 공지 자동 생성, 채팅 구독·전송 권한 확인을 구현했습니다.',
+    '백엔드와 AI 서버의 EC2 배포를 설정하고, 서버 이전에 Docker Compose 설정을 재사용했습니다.'
+  ],
+  stack: [
+    {
+      name: 'Spring Boot', icon: 'spring',
+      why: '관리자 API에서 입력 검증, 팀 배정 규칙, 저장 처리를 나눠 관리할 수 있어 팀 구성·확정 로직을 구현하는 데 사용했습니다.',
+      experience: 'REST API 설계, 요청 검증과 예외 처리, 서비스 계층 분리를 할 수 있습니다. CapTeam에서는 관리자 직접 팀 구성과 AI 매칭 진행 상태 조회를 구현했습니다.'
+    },
+    {
+      name: 'Java 21', icon: 'java',
+      why: '팀 배정, 승인, 버전 교체처럼 서로 다른 업무 규칙을 클래스별로 나눠 관리하는 데 사용했습니다.',
+      experience: '클래스와 인터페이스로 책임을 나누고, 컬렉션·Stream API로 데이터를 처리할 수 있습니다. 팀 인원 제한과 중복 배정 검증에 활용했습니다.'
+    },
+    {
+      name: 'Spring Data JPA',
+      why: '팀원 목록 저장부터 팀 확정까지 함께 성공해야 하는 작업을 한 트랜잭션에서 처리하고, 중간에 실패하면 함께 되돌리기 위해 사용했습니다.',
+      experience: '엔티티 관계를 매핑하고 저장·조회와 트랜잭션 경계를 구성할 수 있습니다. 팀 교체에선 flush()로 기존 배정 삭제가 새 배정 저장보다 먼저 반영되도록 처리했습니다.'
+    },
+    {
+      name: 'MySQL',
+      why: '학생·팀·팀원 간 관계를 관리하면서 유니크 제약으로 중복 배정을 데이터베이스에서도 막을 수 있어 사용했습니다.',
+      experience: '관계형 테이블을 설계하고 JPA로 저장·조회를 연결할 수 있습니다. 팀 교체 뒤 학생이 한 번씩 배정되는지 MySQL에서 확인했습니다.'
+    },
+    {
+      name: 'WebSocket · STOMP',
+      why: '새로고침 없이 채팅을 전달하고, 팀별 채팅방을 구독 대상으로 나눌 수 있어 사용했습니다.',
+      experience: '목적지별 메시지 전달과 구독 흐름을 구성할 수 있습니다. CapTeam에서는 메시지를 보내거나 구독할 때 팀 소속과 관리자 권한을 확인했습니다.'
+    },
+    {
+      name: 'Docker Compose', icon: 'docker',
+      why: '백엔드와 연동 서비스를 함께 실행하고, 서버를 옮겨도 컨테이너·네트워크·볼륨 설정을 재사용하기 위해 사용했습니다.',
+      experience: 'Compose로 서비스 실행 환경을 구성하고 EC2에 배포할 수 있습니다. CapTeam 서버 이전에서 기존 Compose 설정을 재사용했습니다.'
+    },
+    {
+      name: 'FastAPI', icon: 'fastapi',
+      why: '시간이 걸리는 팀 추천 작업의 진행 상태와 결과를 백엔드에서 조회할 수 있도록, 팀의 FastAPI 서비스와 연동했습니다.',
+      experience: 'FastAPI에서 요청·응답 스키마와 API 엔드포인트를 구성할 수 있습니다. CapTeam에서 맡은 범위는 Spring Boot에서 추천 서비스를 호출하고 진행 상태를 연결하는 일이었습니다.'
+    }
+  ],
+  trouble: [
+    ['팀 교체 중 중복 배정 오류', '새 배정을 저장하기 전에 기존 배정 삭제가 DB에 반영되도록 실행 순서를 조정했습니다. 격리 MySQL에서 학생 10명이 한 번씩 배정됐고, 같은 버전을 다시 적용해도 팀 ID가 유지됐습니다.'],
+    ['박람회 시연 초기화', '체험을 잠시 멈출 수 있다는 조건에서 보존 데이터 검사를 유지하고 서버 재시작을 생략했습니다. 합성 학생 60명·팀 12개로 로컬 Docker에서 방식별 10회 비교한 결과, 평균 14.16초에서 0.74초로 줄었습니다.']
+  ],
+  links: [
+    ['GitHub ↗', 'https://github.com/orgs/CapTeam-gao/repositories'],
+    ['피그마 포트폴리오 ↗', 'https://www.figma.com/design/erEET4FxPobRylzxEPOGnr?node-id=302-33']
+  ]
+};
+
 export const FOLIO = {
+  name: 'Folio',
   tags: ['Node.js', 'FastAPI', 'React', '팀 AI 협업'],
   cover: './images/folio/cover.png',
   screenshots: [
@@ -158,14 +217,7 @@ export const PROJECT_DETAILS = {
     points: ['React 컴포넌트 단위로 화면을 구성하고 사용자 입력을 처리', 'Spring Boot API를 통해 프론트엔드와 서버 데이터를 연결', 'MySQL 기반으로 서비스 데이터를 저장하고 조회하는 구조 사용', '클라이언트와 서버의 책임을 나눠 협업하기 쉬운 형태로 구성'],
     note: '팀 프로젝트의 기술 구조와 서비스 제작 경험을 중심으로 정리했습니다. 세부 담당은 발표에서 실제 맡았던 기능에 맞춰 말하면 됩니다.'
   },
-  capteam: {
-    summary: '캡스톤 통합 관리 프로젝트',
-    meta: [['플랫폼', 'Web'], ['구성', 'React · Node.js'], ['구분', '팀 프로젝트']],
-    overview: '캡스톤 프로젝트의 진행과 팀 협업을 한곳에서 관리하기 위한 통합 관리 웹 프로젝트입니다. React 클라이언트와 Node.js 서버를 연결해 화면에서 발생한 요청을 처리하고, 팀원들이 함께 사용하는 관리 기능을 하나의 서비스로 통합했습니다.',
-    tags: ['React', 'Node.js'],
-    points: ['React 컴포넌트를 활용해 화면과 사용자 인터랙션 구성', 'Node.js 서버에서 클라이언트 요청을 처리하는 API 흐름 사용', '프론트엔드와 백엔드 간 데이터 전달 구조를 팀원들과 조율', '기능을 나누어 개발하고 하나의 서비스로 통합하는 협업 경험'],
-    note: '캡스톤 프로젝트의 관리 기능을 하나의 웹 서비스로 통합한 프로젝트입니다.'
-  }
+  CapTeam: CAPTEAM
 };
 
 // no 는 아래에서 자동으로 매겨집니다 (아래에서 위로 1, 2, 3 …)
