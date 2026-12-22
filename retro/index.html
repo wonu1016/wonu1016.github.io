@@ -42,19 +42,28 @@
 
       <article class="reset" data-reset aria-labelledby="hero-benchmark">
         <div class="reset-head">
-          <div>
-            <p class="reset-project">CapTeam</p>
-            <p class="reset-label" id="hero-benchmark">Average expo reset time</p>
-          </div>
-          <p class="reset-value">0.74<span> s</span></p>
+          <p class="reset-project">CapTeam</p>
+          <p class="reset-label" id="hero-benchmark">Average expo reset time</p>
+          <p class="reset-value"><span class="visually-hidden">0.74 seconds</span><span aria-hidden="true"><span data-clock="after">0.74</span> s</span></p>
         </div>
         <div class="reset-chart">
-          <div class="reset-row"><span>Before</span><strong>14.16 s</strong><span class="bar-track"><span class="bar-fill before"></span></span></div>
-          <div class="reset-row"><span>After</span><strong>0.74 s</strong><span class="bar-track"><span class="bar-fill after"></span></span></div>
+          <div class="reset-row">
+            <p>After, servers left running</p>
+            <p class="reset-time">0.74 s</p>
+            <span class="bar-track"><span class="bar-fill after" data-bar="after"></span></span>
+          </div>
+          <div class="reset-row">
+            <p>Before, with a restart</p>
+            <p class="reset-time"><span data-running aria-hidden="true" hidden><span data-clock="before">0.00</span> of </span>14.16 s</p>
+            <span class="bar-track"><span class="bar-fill before" data-bar="before"></span></span>
+          </div>
         </div>
         <div class="reset-foot">
           <p>Local Docker test, 10 runs per method</p>
-          <a class="more" href="#expo-benchmark">See the benchmark</a>
+          <div class="reset-links">
+            <button class="link-button" type="button" data-race hidden>Run in real time</button>
+            <a class="more" href="#expo-benchmark">See the benchmark</a>
+          </div>
         </div>
       </article>
 
@@ -80,48 +89,98 @@
               <h4>A better way to form student teams</h4>
               <p>CapTeam uses student surveys to suggest project teams. Staff can review the suggestions, edit them, and confirm the final teams.</p>
               <p>I built the team assignment flow, integrated our team’s AI matching service, and worked on AWS deployment.</p>
-              <ul class="facts">
-                <li>My role · Backend</li>
-                <li>5-person team</li>
-                <li>Mar–Jun 2026</li>
-              </ul>
+              <dl class="facts">
+                <div><dt>Role</dt><dd>Backend</dd></div>
+                <div><dt>Team</dt><dd>5 people</dd></div>
+                <div><dt>Dates</dt><dd>Mar–Jun 2026</dd></div>
+              </dl>
             </div>
             <figure class="project-shot">
-              <img src="./assets/capteam-team-builder.png" alt="CapTeam’s original admin screen for generating project teams" width="3024" height="1442">
+              <div class="shot-frame"><img src="./assets/capteam-team-builder.png" alt="CapTeam’s original admin screen for generating project teams" width="3024" height="1442"></div>
               <figcaption>CapTeam’s team generation screen</figcaption>
             </figure>
           </div>
 
-          <section class="tile" id="team-assignment" aria-labelledby="team-assignment-title">
-            <p class="kicker">Team Assignment</p>
-            <h4 id="team-assignment-title">Why team replacement failed</h4>
-            <p>Hibernate queued the old assignment for deletion. Saving the new assignment triggered an insert while the old row was still in MySQL. The unique student ID constraint blocked the insert.</p>
-            <p>I used <code>flush()</code> to send the deletes to MySQL before saving the new team, within the same transaction.</p>
-            <a class="more" href="https://github.com/CapTeam-gao/Backend/commit/5468f9342971fb6ac9619ad9bd6e88d0de528d47">View the fix</a>
-            <div class="evidence">
-              <p class="evidence-title">After the fix</p>
-              <ol class="flow">
-                <li>Queue the old assignments for deletion</li>
-                <li>Run <code>flush()</code> to apply the deletes</li>
-                <li>Save the new assignments and commit</li>
-              </ol>
-              <p class="note">Verified 10 students with one assignment each.</p>
+          <section class="tile replace" id="team-assignment" aria-labelledby="team-assignment-title">
+            <div class="tile-head">
+              <p class="kicker">Team Assignment</p>
+              <h4 id="team-assignment-title">Why team replacement failed</h4>
+            </div>
+            <div class="replace-copy">
+              <p>Hibernate queued the old assignment for deletion. Saving the new assignment triggered an insert while the old row was still in MySQL. The unique student ID constraint blocked the insert.</p>
+              <p>I used <code>flush()</code> to send the deletes to MySQL before saving the new team, within the same transaction.</p>
+              <a class="more" href="https://github.com/CapTeam-gao/Backend/commit/5468f9342971fb6ac9619ad9bd6e88d0de528d47">View the fix</a>
+            </div>
+
+            <div class="demo" data-demo data-state="blocked">
+              <div class="demo-modes" role="group" aria-label="Compare the two versions" data-modes hidden>
+                <button type="button" data-mode="without" aria-pressed="true">Without <code>flush()</code></button>
+                <button type="button" data-mode="with" aria-pressed="false">With <code>flush()</code></button>
+              </div>
+
+              <div class="stage" aria-hidden="true">
+                <div class="queue">
+                  <p class="stage-name">Hibernate</p>
+                  <p class="queue-item"><span class="queue-full"><code>DELETE</code> 10 old rows, not sent yet</span><span class="queue-empty">Nothing waiting</span></p>
+                </div>
+                <ol class="slots">
+                  <li><i class="new"></i><span class="slot"><i class="old"></i></span><b>1</b></li>
+                  <li><i class="new"></i><span class="slot"><i class="old"></i></span><b>2</b></li>
+                  <li><i class="new"></i><span class="slot"><i class="old"></i></span><b>3</b></li>
+                  <li><i class="new"></i><span class="slot"><i class="old"></i></span><b>4</b></li>
+                  <li><i class="new"></i><span class="slot"><i class="old"></i></span><b>5</b></li>
+                  <li><i class="new"></i><span class="slot"><i class="old"></i></span><b>6</b></li>
+                  <li><i class="new"></i><span class="slot"><i class="old"></i></span><b>7</b></li>
+                  <li><i class="new"></i><span class="slot"><i class="old"></i></span><b>8</b></li>
+                  <li><i class="new"></i><span class="slot"><i class="old"></i></span><b>9</b></li>
+                  <li><i class="new"></i><span class="slot"><i class="old"></i></span><b>10</b></li>
+                </ol>
+                <div class="stage-foot">
+                  <p class="stage-name">MySQL</p>
+                  <p class="legend"><span><i class="old"></i>Old team</span><span><i class="new"></i>New team</span></p>
+                </div>
+              </div>
+
+              <div class="readout">
+              <p class="demo-status" data-status role="status">Blocked: these student IDs already have a row.</p>
+
+              <div class="steps" data-steps="without">
+                <p class="steps-title">Before the fix</p>
+                <ol class="flow">
+                  <li data-go="queued">Queue the old assignments for deletion</li>
+                  <li data-go="blocked">Save the new assignments</li>
+                </ol>
+              </div>
+              <div class="steps" data-steps="with">
+                <p class="steps-title">After the fix</p>
+                <ol class="flow">
+                  <li data-go="queued">Queue the old assignments for deletion</li>
+                  <li data-go="flushed">Run <code>flush()</code> to apply the deletes</li>
+                  <li data-go="saved">Save the new assignments and commit</li>
+                </ol>
+                <p class="note">Verified 10 students with one assignment each.</p>
+              </div>
+              </div>
             </div>
           </section>
 
-          <section class="tile" id="expo-benchmark" aria-labelledby="expo-benchmark-title">
-            <p class="kicker">Expo Benchmark</p>
-            <h4 id="expo-benchmark-title">Faster resets between expo demos</h4>
-            <p>We needed to clear demo data between visitors while keeping existing student accounts. I helped define which data to keep and when to pause the demo. We removed the server restart step.</p>
-            <p class="note">Local Docker benchmark · 10 runs per method</p>
-            <div class="evidence">
-              <p class="evidence-title">Average reset time</p>
-              <dl class="benchmark">
-                <div><dt>With a restart</dt><dd>14.16<span> s</span></dd></div>
-                <div><dt>Servers left running</dt><dd>0.74<span> s</span></dd></div>
-              </dl>
-              <p class="note">60 synthetic student records and 12 teams</p>
+          <section class="tile expo" id="expo-benchmark" aria-labelledby="expo-benchmark-title">
+            <div class="tile-head">
+              <p class="kicker">Expo Benchmark</p>
+              <h4 id="expo-benchmark-title">Faster resets between expo demos</h4>
             </div>
+            <p class="expo-copy">We needed to clear demo data between visitors while keeping existing student accounts. I helped define which data to keep and when to pause the demo. We removed the server restart step.</p>
+            <dl class="fit-in">
+              <div>
+                <dt>1 reset with a restart</dt>
+                <dd><span class="run run-before"></span></dd>
+              </div>
+              <div>
+                <dt>19 resets with the servers left running</dt>
+                <dd><span class="run run-after"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></dd>
+              </div>
+            </dl>
+            <p class="note">Both rows cover about 14 seconds. Average reset time was 14.16 s with a restart and 0.74 s without, measured in local Docker over 10 runs per method with 60 synthetic student records and 12 teams.</p>
           </section>
         </article>
       </div>
@@ -130,12 +189,18 @@
     <section class="band" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
         <header class="section-header"><h2 id="skills-title">What I Build With</h2></header>
-        <dl class="skills">
-          <div><dt>Java</dt><dd>I use classes and interfaces to separate responsibilities. I filter and transform data with collections and streams.</dd></div>
-          <div><dt>Spring Boot</dt><dd>I build REST APIs with validation, connect data with JPA, and build authentication and real-time features.</dd></div>
-          <div><dt>MySQL</dt><dd>I model data for users, teams, and chat, and use transactions to keep related changes consistent.</dd></div>
-          <div><dt>Docker</dt><dd>I use Docker Compose to run the application and its services in a repeatable environment.</dd></div>
-        </dl>
+        <ul class="stack">
+          <li class="stack-docker">
+            <div class="stack-text"><h3>Docker</h3><p>I use Docker Compose to run the application and its services in a repeatable environment.</p></div>
+            <ul class="stack-services">
+              <li class="stack-spring">
+                <div class="stack-text"><h3>Spring Boot</h3><p>I build REST APIs with validation, connect data with JPA, and build authentication and real-time features.</p></div>
+                <ul><li class="stack-java"><h3>Java</h3><p>I use classes and interfaces to separate responsibilities. I filter and transform data with collections and streams.</p></li></ul>
+              </li>
+              <li class="stack-mysql"><h3>MySQL</h3><p>I model data for users, teams, and chat, and use transactions to keep related changes consistent.</p></li>
+            </ul>
+          </li>
+        </ul>
       </div>
     </section>
 
