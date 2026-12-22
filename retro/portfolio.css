@@ -271,6 +271,14 @@ i.new { background: var(--mint-deep); }
 .milestones dt { font-size: var(--text-lead); font-weight: 600; }
 .milestones dd { color: var(--muted); }
 
+/* What I'd bring */
+.bring { padding-bottom: 0; }
+.bring h2 { font-size: var(--text-section); line-height: 1.08; letter-spacing: -.025em; }
+.bring-lead { max-width: 40rem; margin-top: 1rem; color: var(--reading); font-size: var(--text-lead); line-height: 1.42; }
+.promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(2rem, 4vw, 3rem); }
+.promises h3 { font-size: var(--text-lead); line-height: 1.25; }
+.promises p { margin-top: .4rem; color: var(--reading); font-size: var(--text-read); line-height: 1.47; }
+
 /* Contact */
 .footer { padding-block: clamp(4rem, 9vw, 7rem) 3rem; }
 .footer-mail { display: inline-block; font-size: var(--text-section); font-weight: 600; line-height: 1.2; letter-spacing: -.025em; overflow-wrap: anywhere; }
@@ -278,7 +286,7 @@ i.new { background: var(--mint-deep); }
 .contact-links a { padding-block: .5rem; color: var(--ink); }
 
 @media (max-width: 860px) {
-  .overview, .replace, .expo, .demo, .row, .stack-services { grid-template-columns: minmax(0, 1fr); }
+  .overview, .replace, .expo, .demo, .row, .promises, .stack-services { grid-template-columns: minmax(0, 1fr); }
   .expo .tile-head + p, .replace-copy { padding-top: 0; }
   .demo-status { min-height: 0; }
 }
