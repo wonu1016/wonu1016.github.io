@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Wonu Yang’s backend engineering portfolio, featuring CapTeam and the work behind it.">
+  <meta name="description" content="Wonu Yang is a software student in Korea who builds backends people don’t have to worry about.">
   <meta name="theme-color" content="#ffffff">
   <title>Wonu Yang — Backend Engineering Portfolio</title>
   <link rel="stylesheet" href="./portfolio.css">
@@ -15,9 +15,10 @@
     <div class="wrap toolbar-inner">
       <a class="brand" href="#top">Wonu Yang</a>
       <nav class="toolbar-links" aria-label="Portfolio">
+        <a href="#approach">Approach</a>
         <a href="#work">Work</a>
-        <a href="#skills">Skills</a>
-        <a href="#apple">Apple Fit</a>
+        <a href="#learning">Learning</a>
+        <a href="#goal">Goal</a>
         <a class="toolbar-cta" href="#contact">Contact</a>
       </nav>
     </div>
@@ -25,58 +26,40 @@
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="intro-title">
-      <div class="hero-copy">
-        <div class="hero-title">
-          <p class="kicker">Software student</p>
-          <h1 id="intro-title">Wonu Yang</h1>
-          <p class="hero-role">Backend Developer</p>
-        </div>
-        <div class="hero-aside">
-          <p class="hero-description">I build backends my teammates can maintain and users can rely on.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#work">Explore CapTeam</a>
-            <a class="button" href="https://github.com/wonu1016">GitHub</a>
-          </div>
-        </div>
+      <p class="kicker">Software student</p>
+      <h1 id="intro-title">Wonu Yang</h1>
+      <p class="hero-role">Backend Developer</p>
+      <p class="hero-description">I build backends my teammates can maintain and users can rely on.</p>
+      <div class="actions">
+        <a class="button button-primary" href="#work">Explore CapTeam</a>
+        <a class="button" href="https://github.com/wonu1016">GitHub</a>
       </div>
+    </section>
 
-      <article class="reset" data-reset aria-labelledby="hero-benchmark">
-        <div class="reset-head">
-          <p class="reset-project">CapTeam</p>
-          <p class="reset-label" id="hero-benchmark">Average expo reset time</p>
-          <p class="reset-value"><span class="visually-hidden">0.74 seconds</span><span aria-hidden="true"><span data-clock="after">0.74</span> s</span></p>
-        </div>
-        <div class="reset-chart">
-          <div class="reset-row">
-            <p>After, servers left running</p>
-            <p class="reset-time">0.74 s</p>
-            <span class="bar-track"><span class="bar-fill after" data-bar="after"></span></span>
+    <section class="band approach" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <header class="section-header"><h2 id="approach-title">How I Work</h2></header>
+        <div class="rows">
+          <div class="row">
+            <h3>I start with the person who is waiting.</h3>
+            <p>At our expo, the demo had to be reset before each new visitor could try it. We stopped restarting the servers, and the average reset fell from 14.16 seconds to 0.74 in local tests. <a class="more" href="#expo-benchmark">See the difference</a></p>
           </div>
-          <div class="reset-row">
-            <p>Before, with a restart</p>
-            <p class="reset-time"><span data-running aria-hidden="true" hidden><span data-clock="before">0.00</span> of </span>14.16 s</p>
-            <span class="bar-track"><span class="bar-fill before" data-bar="before"></span></span>
+          <div class="row">
+            <h3>I look for the cause before the fix.</h3>
+            <p>When replacing a team failed, I traced it to the order Hibernate sent its SQL. The fix was one call in the right place. <a class="more" href="#team-assignment">Try it yourself</a></p>
           </div>
-        </div>
-        <div class="reset-foot">
-          <p>Local Docker test, 10 runs per method</p>
-          <div class="reset-links">
-            <button class="link-button" type="button" data-race hidden>Run in real time</button>
-            <a class="more" href="#expo-benchmark">See the benchmark</a>
+          <div class="row">
+            <h3>I make my work easy to pick up.</h3>
+            <p>I connected our AI team’s service so staff could follow its progress and approve the results. When we moved servers, we reused the same Docker Compose setup.</p>
           </div>
         </div>
-      </article>
-
-      <div class="hero-foot">
-        <p>Java, Spring Boot, MySQL, Docker</p>
-        <a class="more" href="#apple">Career goal <strong>Senior Software Engineer</strong></a>
       </div>
     </section>
 
     <section class="band band-grey" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <header class="section-header">
-          <h2 id="work-title">Featured Work</h2>
+          <h2 id="work-title">One Project, Up Close</h2>
           <a class="more" href="https://github.com/orgs/CapTeam-gao/repositories">Source on GitHub</a>
         </header>
         <article class="work" aria-labelledby="capteam-title">
@@ -170,23 +153,36 @@
               <h4 id="expo-benchmark-title">Faster resets between expo demos</h4>
             </div>
             <p class="expo-copy">We needed to clear demo data between visitors while keeping existing student accounts. I helped define which data to keep and when to pause the demo. We removed the server restart step.</p>
-            <dl class="fit-in">
-              <div>
-                <dt>1 reset with a restart</dt>
-                <dd><span class="run run-before"></span></dd>
-              </div>
-              <div>
-                <dt>19 resets with the servers left running</dt>
-                <dd><span class="run run-after"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></dd>
-              </div>
-            </dl>
-            <p class="note">Both rows cover about 14 seconds. Average reset time was 14.16 s with a restart and 0.74 s without, measured in local Docker over 10 runs per method with 60 synthetic student records and 12 teams.</p>
+            <div class="reset" data-reset>
+        <div class="reset-head">
+          <p class="reset-label">Average expo reset time</p>
+          <p class="reset-value"><span class="visually-hidden">0.74 seconds</span><span aria-hidden="true"><span data-clock="after">0.74</span> s</span></p>
+        </div>
+        <div class="reset-chart">
+          <div class="reset-row">
+            <p>After, servers left running</p>
+            <p class="reset-time">0.74 s</p>
+            <span class="bar-track"><span class="bar-fill after" data-bar="after"></span></span>
+          </div>
+          <div class="reset-row">
+            <p>Before, with a restart</p>
+            <p class="reset-time"><span data-running aria-hidden="true" hidden><span data-clock="before">0.00</span> of </span>14.16 s</p>
+            <span class="bar-track"><span class="bar-fill before" data-bar="before"></span></span>
+          </div>
+        </div>
+        <div class="reset-foot">
+          <p>Local Docker test, 10 runs per method, 60 synthetic student records and 12 teams</p>
+          <div class="reset-links">
+            <button class="link-button" type="button" data-race hidden>Run in real time</button>
+          </div>
+        </div>
+      </div>
           </section>
         </article>
       </div>
     </section>
 
-    <section class="band" id="skills" aria-labelledby="skills-title">
+    <section class="band" id="learning" aria-labelledby="skills-title">
       <div class="wrap">
         <header class="section-header"><h2 id="skills-title">What I Build With</h2></header>
         <ul class="stack">
@@ -201,28 +197,25 @@
             </ul>
           </li>
         </ul>
+
+        <h2 class="learning-title">What I’m Learning Now</h2>
+        <div class="rows">
+          <div class="row"><h3>Spring Boot</h3><p>I use it the most, so I’m learning what it does for me behind each annotation.</p></div>
+          <div class="row"><h3>MariaDB</h3><p>One unique constraint taught me that order matters. I want to understand the database as well as the code that calls it.</p></div>
+        </div>
       </div>
     </section>
 
-    <section class="band band-grey" id="apple" aria-labelledby="apple-title">
+    <section class="band band-grey goal" id="goal" aria-labelledby="goal-title">
       <div class="wrap">
-        <header class="section-header">
-          <h2 id="apple-title">Why Apple Sales Engineering</h2>
-          <a class="more" href="https://jobs.apple.com/en-gb/details/200686308-3631/senior-software-engineer?team=CORSV">Role details</a>
-        </header>
-        <div class="fit-intro">
-          <p class="kicker">Career goal</p>
-          <h3>Senior Software Engineer</h3>
-          <p>I’m drawn to work that starts with how people do their jobs and uses software to make that work easier.</p>
-        </div>
-        <table class="fit-table">
-            <thead><tr><th scope="col">What Apple looks for</th><th scope="col">Where my work connects</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Java and Spring Boot</th><td>I built CapTeam’s team approval flow and fixed duplicate assignments with JPA and MySQL.</td></tr>
-              <tr><th scope="row">Cloud and containers</th><td>I worked on deploying the backend and AI service on AWS EC2 and reused our Docker Compose setup when we moved servers.</td></tr>
-              <tr><th scope="row">Work across teams</th><td>I integrated our AI team’s service so staff could check the matching progress and approve results.</td></tr>
-            </tbody>
-          </table>
+        <h2 id="goal-title">Where I’m Headed</h2>
+        <p class="goal-statement">I want to solve real social problems with software that anyone can use.</p>
+        <p class="goal-text">In April 2026, my idea for a personalized guide for people with disabilities won an encouragement award. I want to learn enough to build ideas like that properly, and keep them running for the people who depend on them.</p>
+        <dl class="milestones">
+          <div><dt>Grand prize</dt><dd>School capstone, July 2026</dd></div>
+          <div><dt>UI/UX award</dt><dd>School hackathon, July 2026</dd></div>
+          <div><dt>Encouragement award</dt><dd>Coding invention contest, April 2026</dd></div>
+        </dl>
       </div>
     </section>
   </main>

@@ -2,6 +2,7 @@
   color-scheme: light;
   --ink: #1d1d1f;
   --muted: #6e6e73;
+  --reading: #424245;    /* paragraphs: softer than ink, darker than labels */
   --grey: #f5f5f7;
   --line: #d2d2d7;
   --blue: #0066cc;
@@ -10,9 +11,10 @@
   --red: #d70015;        /* only for the blocked insert */
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Sizes follow apple.com: 17 body, 21 lead, 28 tile title, 48 section */
+  /* 17 body, 19 reading text, 21 lead, 28 tile title, 48 section */
   --text-note: .875rem;
   --text-body: 1.0625rem;
+  --text-read: 1.1875rem;
   --text-lead: 1.3125rem;
   --text-tile: 1.75rem;
   --text-section: clamp(2rem, 1.35rem + 2.7vw, 3rem);
@@ -73,7 +75,7 @@ button:focus-visible { outline: 3px solid #0071e3; outline-offset: 3px; }
   border-width: .1em .1em 0 0;
 }
 
-.tile .kicker, .fit-intro .kicker { color: var(--muted); }
+.tile .kicker { color: var(--muted); }
 
 /* Toolbar */
 .toolbar {
@@ -91,12 +93,14 @@ button:focus-visible { outline: 3px solid #0071e3; outline-offset: 3px; }
 .toolbar-links .toolbar-cta { padding: .3rem .85rem; border-radius: 2rem; background: var(--blue); color: #fff; }
 .toolbar-links .toolbar-cta:hover { background: #0071e3; text-decoration: none; }
 
-/* Intro */
-.hero { padding-block: clamp(3rem, 6vw, 4.75rem) 1.5rem; }
-.hero-copy { text-align: center; }
-.hero h1 { margin-top: .5rem; font-size: var(--text-hero); line-height: 1.06; letter-spacing: -.03em; }
-.hero-role { margin-top: .25rem; color: var(--muted); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
-.hero-description { max-width: 34rem; margin: 1.1rem auto 0; font-size: var(--text-lead); line-height: 1.38; text-wrap: balance; }
+/* Intro: the name fills the first screen */
+.hero { padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3rem, 7vw, 6rem); text-align: center; }
+.hero .kicker { font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem); }
+.hero h1 { margin-top: .75rem; font-size: clamp(3.75rem, 1rem + 12vw, 9rem); line-height: 1; letter-spacing: -.045em; }
+.hero-role { margin-top: .75rem; color: var(--muted); font-size: clamp(2rem, 1.1rem + 3.8vw, 4rem); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; }
+.hero-description { max-width: 26em; margin: 1.75rem auto 0; font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem); line-height: 1.35; letter-spacing: -.015em; text-wrap: balance; }
+.hero .actions { margin-top: 2.25rem; }
+.hero .button { min-height: 3.5rem; padding-inline: 1.9rem; font-size: 1.25rem; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
 .button {
   display: inline-flex;
@@ -111,18 +115,25 @@ button:focus-visible { outline: 3px solid #0071e3; outline-offset: 3px; }
 .button-primary:hover { border-color: #0071e3; background: #0071e3; }
 .button:focus-visible, .toolbar-cta:focus-visible { border-radius: 2rem; }
 
+/* Statement on the left, what backs it up on the right */
+.rows { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 5fr 6fr; gap: .6rem clamp(2rem, 5vw, 4rem); padding-block: clamp(1.5rem, 3vw, 2.25rem); border-top: 1px solid var(--line); }
+.row h3 { font-size: var(--text-tile); line-height: 1.18; letter-spacing: -.02em; }
+.row p { color: var(--reading); font-size: var(--text-read); line-height: 1.47; }
+.row .more { white-space: nowrap; }
+
 /* Reset-time panel: a quiet comparison, figure beside its bars */
 .reset {
   display: grid;
+  grid-column: 1 / -1;
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 1.5rem clamp(2rem, 6vw, 5rem);
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-  padding: clamp(1.5rem, 4vw, 3rem);
-  border-radius: 1.75rem;
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 1.1rem;
   background: var(--grey);
 }
-.reset-project { font-weight: 600; }
 .reset-label { color: var(--muted); }
 .reset-value { margin-top: .4rem; font-size: clamp(2.5rem, 1.9rem + 2vw, 3.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; }
 .reset-value, .reset-row { font-variant-numeric: tabular-nums; }
@@ -140,10 +151,6 @@ button:focus-visible { outline: 3px solid #0071e3; outline-offset: 3px; }
 .link-button { padding-inline: 0; border: 0; background: none; }
 .link-button:hover { text-decoration: underline; text-underline-offset: .18em; }
 
-.hero-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding-block: 1.5rem 2.5rem; }
-.hero-foot p { color: var(--muted); }
-.hero-foot strong { font-weight: 600; }
-
 /* Sections */
 .band { padding-block: clamp(4rem, 9vw, 7rem); }
 .band-grey { background: var(--grey); }
@@ -154,7 +161,7 @@ button:focus-visible { outline: 3px solid #0071e3; outline-offset: 3px; }
 .work { display: grid; gap: 1.25rem; }
 .tile { padding: clamp(1.5rem, 4vw, 3rem); border-radius: 1.75rem; background: #fff; }
 .tile h4 { margin: .35rem 0 1rem; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.1; letter-spacing: -.022em; }
-.overview-copy > p, .replace-copy > p:not(.kicker), .expo-copy { color: var(--muted); }
+.overview-copy > p, .replace-copy > p:not(.kicker), .expo-copy { color: var(--reading); font-size: var(--text-read); line-height: 1.47; }
 .overview-copy > p + p, .replace-copy > p + p { margin-top: .85rem; }
 .tile code { color: inherit; }
 .replace-copy code { color: var(--ink); }
@@ -243,33 +250,26 @@ i.new { background: var(--mint-deep); }
 .has-demo .flow li:not([data-done]) { color: var(--muted); }
 .steps .note { margin-top: .75rem; }
 
-/* Expo: how many short resets fit into one long one */
 .expo-copy { margin-bottom: 1rem; }
-.fit-in { display: grid; grid-column: 1 / -1; gap: 1.5rem; margin-top: 2rem; }
-.fit-in dt { font-weight: 600; }
-.fit-in dd { margin-top: .55rem; }
-.run { display: grid; height: 2.75rem; }
-.run-before { border-radius: .6rem; background: #86868b; }
-.run-after { width: 99.3%; grid-template-columns: repeat(19, 1fr); gap: clamp(2px, .4vw, 5px); }
-.run-after i { border-radius: clamp(3px, .6vw, .5rem); background: var(--mint-deep); }
-.expo > .note { grid-column: 1 / -1; max-width: 46rem; margin-top: 1.5rem; }
 
 /* Skills, nested the way they run: Compose holds the services, Spring Boot runs on Java */
 .stack h3 { font-size: var(--text-tile); line-height: 1.2; letter-spacing: -.02em; }
-.stack p { max-width: 34rem; margin-top: .5rem; color: var(--muted); }
+.stack p { max-width: 34rem; margin-top: .5rem; color: var(--reading); }
 .stack-docker { padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid #86868b; border-radius: 1.75rem; }
 .stack-services { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.25rem; margin-top: 2rem; }
 .stack-spring, .stack-mysql { padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 1.1rem; background: var(--grey); }
 .stack-java { margin-top: 2rem; padding: clamp(1.1rem, 2.4vw, 1.75rem); border-radius: .7rem; background: #fff; }
 
-/* Apple fit */
-.fit-intro { max-width: 46rem; margin-bottom: 2.5rem; }
-.fit-intro h3 { margin-top: .35rem; font-size: var(--text-tile); line-height: 1.2; letter-spacing: -.02em; }
-.fit-intro p:last-child { margin-top: .6rem; color: var(--muted); font-size: var(--text-lead); line-height: 1.4; }
-.fit-table { width: 100%; border-collapse: collapse; }
-.fit-table th, .fit-table td { padding: 1.35rem 2rem 1.35rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
-.fit-table thead th { padding-block: 0 .75rem; border: 0; color: var(--muted); font-size: var(--text-note); font-weight: 400; }
-.fit-table tbody th { width: 34%; font-weight: 600; }
+.learning-title { margin: clamp(4rem, 8vw, 6rem) 0 clamp(1.75rem, 4vw, 3rem); font-size: var(--text-section); line-height: 1.08; letter-spacing: -.025em; }
+
+/* Goal */
+.goal { text-align: center; }
+.goal h2 { color: var(--muted); font-size: var(--text-lead); }
+.goal-statement { max-width: 48rem; margin: .75rem auto 0; font-size: var(--text-hero); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.goal-text { max-width: 42rem; margin: 1.5rem auto 0; color: var(--reading); font-size: var(--text-lead); line-height: 1.42; text-wrap: balance; }
+.milestones { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem clamp(2rem, 6vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.milestones dt { font-size: var(--text-lead); font-weight: 600; }
+.milestones dd { color: var(--muted); }
 
 /* Contact */
 .footer { padding-block: clamp(4rem, 9vw, 7rem) 3rem; }
@@ -278,7 +278,7 @@ i.new { background: var(--mint-deep); }
 .contact-links a { padding-block: .5rem; color: var(--ink); }
 
 @media (max-width: 860px) {
-  .overview, .replace, .expo, .demo, .stack-services { grid-template-columns: minmax(0, 1fr); }
+  .overview, .replace, .expo, .demo, .row, .stack-services { grid-template-columns: minmax(0, 1fr); }
   .expo .tile-head + p, .replace-copy { padding-top: 0; }
   .demo-status { min-height: 0; }
 }
@@ -292,17 +292,12 @@ i.new { background: var(--mint-deep); }
   .toolbar-links .toolbar-cta { padding-inline: .7rem; }
   .reset, .tile { border-radius: 1.4rem; }
   .reset { grid-template-columns: minmax(0, 1fr); }
+  .hero .button { min-height: 3rem; padding-inline: 1.35rem; font-size: 1.0625rem; }
   .queue-empty { text-align: left; }
-  .run { height: 2.25rem; }
 
-  /* The comparison reads as stacked pairs instead of two thin columns */
-  .fit-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .fit-table, .fit-table tbody, .fit-table tr, .fit-table tbody th, .fit-table td { display: block; width: auto; }
-  .fit-table tbody th { padding: 1.25rem 0 .3rem; }
-  .fit-table td { padding: 0 0 1.25rem; border: 0; color: var(--muted); }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 460px) {
   .brand { display: none; }
   .toolbar-links { flex: 1; justify-content: space-between; }
 }
@@ -313,5 +308,5 @@ i.new { background: var(--mint-deep); }
 }
 @media print {
   .toolbar { position: static; }
-  .reset, .project-shot, .slots, .fit-in, .stack { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .reset, .project-shot, .slots, .stack, .bar-track { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
