@@ -1,55 +1,14 @@
-const tabList = document.querySelector('[data-tabs]');
-const tabs = [...tabList.querySelectorAll('a')];
-const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+// Fills the reset-time bars once, when the panel first comes into view.
+// Both bars grow at the same speed, so the shorter time simply finishes sooner.
+const reset = document.querySelector('[data-reset]');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function showTab(index, moveFocus = false) {
-  tabs.forEach((tab, position) => {
-    const selected = position === index;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    panels[position].hidden = !selected;
-  });
-  if (moveFocus) tabs[index].focus();
+if (reset && !reducedMotion && 'IntersectionObserver' in window) {
+  reset.classList.add('is-waiting');
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    reset.classList.replace('is-waiting', 'is-running');
+    observer.disconnect();
+  }, { threshold: .4 });
+  observer.observe(reset);
 }
-
-function showTabFromHash() {
-  const index = tabs.findIndex(tab => tab.hash === window.location.hash);
-  if (index >= 0) {
-    showTab(index);
-    requestAnimationFrame(() => panels[index].scrollIntoView({ block: 'nearest' }));
-  }
-}
-
-tabList.setAttribute('role', 'tablist');
-tabs.forEach((tab, index) => {
-  tab.id = panels[index].id + '-tab';
-  tab.setAttribute('role', 'tab');
-  tab.setAttribute('aria-controls', panels[index].id);
-  panels[index].setAttribute('role', 'tabpanel');
-  panels[index].setAttribute('aria-labelledby', tab.id);
-  panels[index].tabIndex = 0;
-
-  tab.addEventListener('click', event => {
-    event.preventDefault();
-    showTab(index);
-    if (window.location.hash !== tab.hash) history.replaceState(null, '', tab.hash);
-  });
-
-  tab.addEventListener('keydown', event => {
-    const directions = {
-      ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    };
-    const next = directions[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    showTab(next, true);
-    if (window.location.hash !== tabs[next].hash) history.replaceState(null, '', tabs[next].hash);
-  });
-});
-
-showTab(0);
-showTabFromHash();
-window.addEventListener('hashchange', showTabFromHash);
